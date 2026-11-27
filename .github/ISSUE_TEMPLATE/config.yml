@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 先看流程说明（5 分钟）
+    url: "{{REPO_URL}}/blob/{{DEFAULT_BRANCH}}/docs/process.md"
+    about: 本仓库工作项请走 /idea 登记；流程、就绪与完成标准见 docs/process.md。

@@ -1,0 +1,8 @@
+# 嵌套的独立 git 仓库目录，不纳入本仓库管理
+/APM/
+
+node_modules/
+dist/
+.env
+*.log
+.DS_Store

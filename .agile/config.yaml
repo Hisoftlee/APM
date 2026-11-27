@@ -1,0 +1,51 @@
+# .agile/config.yaml —— 唯一事实源
+# 这是整套骨架里唯一需要按项目修改的文件。字段名、状态名、区域名只在这里定义。
+# 未替换的 {{...}} 由 scripts/init.mjs 处理；check.mjs 会阻止带占位符的配置进入 CI。
+
+kit_version: 1
+
+platform: github              # github | ghes
+host: github.com              # GHES 示例：github.example.com
+repo: "{{OWNER}}/{{REPO}}"
+default_branch: main
+
+project:
+  number: "{{PROJECT_NUMBER}}"   # 留空 "" 即进入 labels 模式（不依赖 Project v2）
+  fields:
+    status: Status
+    priority: Priority
+    area: Area
+
+issue_types:
+  mode: native                # native（原生 Issue Types） | label（退化为 type/* 标签）
+  types: [Feature, Bug, Task]
+
+statuses:                     # 必须与 Project 选项名逐字一致
+  todo: Todo
+  in_progress: In Progress
+  in_review: In Review
+  done: Done
+  waiting_release: null       # 发布与开发分离时填 "Waiting Release"
+
+priorities: [High, Medium, Low]
+
+iteration:
+  unit: milestone             # milestone（Sprint 语义） | release（发版批次语义）
+  cadence_days: 14
+
+planning:
+  require_prd_for: [Feature]  # 这些类型需要 PRD-lite；其余免
+  max_areas: 3
+  prd_max_lines: 80
+
+delivery:
+  needs_qa_default: true
+  merge_by: human             # human | user-explicit（后者仍要求用户明确指令）
+  max_failed_rounds: 3
+
+areas: [frontend, backend, infra, data, docs]   # 3–6 个，替代 Sub Project
+
+guards:
+  forbid_secret_echo: true
+  forbid_force_push: true
+  forbid_agent_merge: true
